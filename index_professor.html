@@ -17,6 +17,12 @@
 </head>
 
 <body data-perfil="professor">
+    <!--
+        Página inicial da área do professor.
+        O atributo data-perfil permite que script.js confirme no servidor
+        se o usuário autenticado realmente possui o perfil de professor.
+        Esta página reúne materiais, planos, propostas e sugestões.
+    -->
 
     <!-- =============================================
          CABEÇALHO — barra fixa no topo da página
@@ -73,7 +79,7 @@
             </div>
 
             <!-- Botão hambúrguer (visível apenas no celular) -->
-            <button class="btn-menu-mobile" aria-label="Menu">
+            <button class="botao-menu-celular" aria-label="Menu">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -85,20 +91,20 @@
     <main>
 
         <!-- ── SEÇÃO HERO (banner de boas-vindas) ──────── -->
-        <section id="inicio" class="secao-hero">
-            <div class="hero-sobreposicao"></div>
-            <div class="hero-conteudo">
-                <span class="hero-etiqueta">
+        <section id="inicio" class="secao-banner">
+            <div class="banner-sobreposicao"></div>
+            <div class="conteudo-banner">
+                <span class="etiqueta-banner">
                     <i class="bi bi-mortarboard-fill"></i> Horizonte Educacional
                 </span>
                 <h1>Explore o Mundo <span class="destaque">Educacional</span></h1>
                 <p>Leituras guiadas de História, Filosofia, Sociologia e Geografia Humana</p>
-                <div class="hero-botoes">
-                    <a href="#categorias" class="btn btn-hero-principal">
+                <div class="botoes-banner">
+                    <a href="#categorias" class="btn botao-banner-principal">
                         <i class="bi bi-rocket-takeoff"></i> Começar Agora
                     </a>
                 </div>
-                <div class="hero-estatisticas">
+                <div class="estatisticas-banner">
                     <div class="estatistica"><strong>4</strong><span>Áreas de estudo</span></div>
                     <div class="divisor-estatistica"></div>
                     <div class="estatistica"><strong>Grátis</strong><span>Acesso</span></div>
@@ -106,7 +112,7 @@
             </div>
         </section>
 
-        <!-- ── SEÇÃO CATEGORIAS (cards das disciplinas) ── -->
+        <!-- ── SEÇÃO CATEGORIAS (cartões das disciplinas) ── -->
         <section id="categorias" class="secao-categorias">
             <div class="cabecalho-secao">
                 <span class="etiqueta-secao">Estude com a gente</span>
@@ -557,13 +563,13 @@
             </section>
         </section>
 
-        <dialog id="modalAssinatura" class="modal-professor modal-assinatura" aria-labelledby="tituloModalAssinatura">
-            <div class="cabecalho-modal-professor">
+        <dialog id="janelaAssinatura" class="janela-professor janela-assinatura" aria-labelledby="tituloJanelaAssinatura">
+            <div class="cabecalho-janelas-professor">
                 <div>
                     <span class="etiqueta-secao">Ambiente de teste</span>
-                    <h2 id="tituloModalAssinatura">Assinante Pro</h2>
+                    <h2 id="tituloJanelaAssinatura">Assinante Pro</h2>
                 </div>
-                <button class="botao-fechar-modal" id="botaoFecharModalAssinatura" type="button" aria-label="Fechar contratação de teste">
+                <button class="botao-fechar-janelas" id="botaoFecharJanelaAssinatura" type="button" aria-label="Fechar contratação de teste">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
             </div>
@@ -588,13 +594,13 @@
             </form>
         </dialog>
 
-        <dialog id="modalPropostaEscola" class="modal-professor modal-proposta-escola" aria-labelledby="tituloModalPropostaEscola">
-            <div class="cabecalho-modal-professor">
+        <dialog id="janelaPropostaEscola" class="janela-professor janela-proposta-escola" aria-labelledby="tituloJanelaPropostaEscola">
+            <div class="cabecalho-janelas-professor">
                 <div>
                     <span class="etiqueta-secao">Escolas e aulas particulares</span>
-                    <h2 id="tituloModalPropostaEscola">Solicitar proposta</h2>
+                    <h2 id="tituloJanelaPropostaEscola">Solicitar proposta</h2>
                 </div>
-                <button class="botao-fechar-modal" id="botaoFecharModalPropostaEscola" type="button" aria-label="Fechar formulário de proposta">
+                <button class="botao-fechar-janelas" id="botaoFecharJanelaPropostaEscola" type="button" aria-label="Fechar formulário de proposta">
                     <i class="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
             </div>
@@ -692,7 +698,7 @@
                     <li><a href="#inicio"><i class="bi bi-chevron-right"></i> Início</a></li>
                     <li><a href="#linha-do-tempo"><i class="bi bi-chevron-right"></i> Linha do Tempo</a></li>
                     <li><a href="#sobre"><i class="bi bi-chevron-right"></i> Sobre nós</a></li>
-                    <li><a href="#modalSugestoes" data-abrir-sugestoes>
+                    <li><a href="#janelaSugestoes" data-abrir-sugestoes>
                         <i class="bi bi-envelope"></i> Enviar sugestões
                     </a></li>
                 </ul>
@@ -714,13 +720,13 @@
         </div>
     </footer>
 
-    <dialog id="modalSugestoes" class="modal-professor" aria-labelledby="tituloModalSugestoes">
-        <div class="cabecalho-modal-professor">
+    <dialog id="janelaSugestoes" class="janela-professor" aria-labelledby="tituloJanelaSugestoes">
+        <div class="cabecalho-janelas-professor">
             <div>
                 <span class="etiqueta-secao">Sua opinião</span>
-                <h2 id="tituloModalSugestoes">Enviar sugestões</h2>
+                <h2 id="tituloJanelaSugestoes">Enviar sugestões</h2>
             </div>
-            <button class="botao-fechar-modal" id="botaoFecharModalSugestoes" type="button" aria-label="Fechar formulário de sugestões">
+            <button class="botao-fechar-janelas" id="botaoFecharJanelaSugestoes" type="button" aria-label="Fechar formulário de sugestões">
                 <i class="bi bi-x-lg" aria-hidden="true"></i>
             </button>
         </div>

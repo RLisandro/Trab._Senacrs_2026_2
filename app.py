@@ -258,6 +258,7 @@ MATERIAIS_PDF = {
 
 
 def _deve_injetar_vlibras(response):
+    """Verifica se a resposta é uma página HTML GET que pode receber o VLibras."""
     if response.status_code != 200:
         return False
     if request.method != 'GET':
@@ -277,7 +278,8 @@ def _injetar_vlibras_no_html(html):
 
 
 @app.after_request
-def apply_security_headers(response):
+def aplicar_cabecalhos_seguranca(response):
+    """Define cabeçalhos HTTP que reduzem riscos de execução incorreta de arquivos e proteção de acesso."""
     response.headers.setdefault('X-Content-Type-Options', 'nosniff')
     response.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
     response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
@@ -293,7 +295,7 @@ def apply_security_headers(response):
 
 
 @app.after_request
-def inject_vlibras_widget(response):
+def injetar_widget_vlibras(response):
     """Garante o VLibras em qualquer página HTML servida pelo Flask."""
     if not _deve_injetar_vlibras(response):
         return response
@@ -310,6 +312,7 @@ def inject_vlibras_widget(response):
 
 
 class User(UserMixin, db.Model):
+    """Representa um usuário armazenado na tabela `user` do banco SQLite."""
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
@@ -325,12 +328,14 @@ class User(UserMixin, db.Model):
 
 
 @login_manager.user_loader
-def load_user(user_id):
+def carregar_usuario(user_id):
+    """Converte o ID salvo na sessão de volta para o objeto do usuário autenticado."""
     return db.session.get(User, int(user_id))
 
 
 @login_manager.unauthorized_handler
-def unauthorized():
+def usuario_nao_autorizado():
+    """Define para onde o Flask envia cada tentativa de acesso sem autenticação."""
     if request.path in ('/logout',):
         return jsonify({'error': 'Não autenticado'}), 401
     if request.path.startswith('/api/'):
@@ -340,7 +345,8 @@ def unauthorized():
     return redirect('/login_aluno.html')
 
 
-def json_body():
+def obter_corpo_json():
+    """Obtém o conteúdo JSON enviado pelo navegador e evita erros quando não é um objeto válido."""
     data = request.get_json(silent=True)
     return data if isinstance(data, dict) else {}
 
@@ -405,7 +411,8 @@ def caminho_login(perfil):
 
 
 @app.route('/')
-def home():
+def pagina_inicial():
+    """Redireciona usuário autenticado para sua área ou leva visitante ao login do aluno."""
     if current_user.is_authenticated:
         return redirect(caminho_index(current_user.role))
     return redirect('/login_aluno.html')
@@ -459,14 +466,16 @@ def register_page():
 
 
 @app.route('/imagem/<path:filename>')
-def image_file(filename):
+def enviar_arquivo_imagem(filename):
+    """Entrega apenas imagens permitidas armazenadas na pasta `imagem`."""
     if os.path.splitext(filename)[1].lower() not in IMAGE_EXTENSIONS:
         abort(404)
     return send_from_directory(IMAGE_DIR, filename)
 
 
 @app.route('/img_prof/<path:filename>')
-def teacher_image_file(filename):
+def enviar_retrato_professor(filename):
+    """Entrega retratos permitidos armazenados na pasta `img_prof`."""
     if os.path.splitext(filename)[1].lower() not in {'.jpg', '.jpeg', '.png', '.webp'}:
         abort(404)
     return send_from_directory(TEACHER_IMAGE_DIR, filename)
@@ -474,6 +483,7 @@ def teacher_image_file(filename):
 
 @app.route('/materiais/<string:chave>.pdf')
 def baixar_material_pdf(chave):
+    """Gera um PDF A4 demonstrativo a partir das questões cadastradas no servidor."""
     material = MATERIAIS_PDF.get(chave)
     if material is None:
         abort(404)
@@ -543,15 +553,17 @@ def baixar_material_pdf(chave):
 
 
 @app.route('/<path:path>')
-def root_asset(path):
+def enviar_recurso_raiz(path):
+    """Permite acesso somente aos arquivos públicos definidos em `PAGE_FILES`."""
     if path not in PAGE_FILES:
         abort(404)
     return send_from_directory(BASE_DIR, path)
 
 
 @app.route('/register', methods=['POST'])
-def register():
-    data = json_body()
+def registrar_usuario():
+    """Valida e cria uma conta no banco, incluindo nome, perfil, tratamento e senha protegida."""
+    data = obter_corpo_json()
     name = str(data.get('name', '')).strip()
     email = str(data.get('email', '')).strip().lower()
     password = str(data.get('password', ''))
@@ -613,7 +625,8 @@ def texto_email(data, campo, limite, obrigatorio=True):
 @app.route('/api/emails/proposta', methods=['POST'])
 @login_required
 def enviar_proposta_email():
-    data = json_body()
+    """Recebe os dados da proposta da instituição e envia uma mensagem de teste por e-mail."""
+    data = obter_corpo_json()
     instituicao = texto_email(data, 'instituicao', 120)
     responsavel = texto_email(data, 'responsavel', 100)
     email = texto_email(data, 'email', 120)
@@ -655,7 +668,8 @@ def enviar_proposta_email():
 @app.route('/api/emails/sugestoes', methods=['POST'])
 @login_required
 def enviar_sugestao_email():
-    data = json_body()
+    """Recebe nome, e-mail e sugestão do usuário e encaminha para o Mailtrap configurado."""
+    data = obter_corpo_json()
     nome = texto_email(data, 'name', 100)
     email = texto_email(data, 'email', 120)
     sugestao = texto_email(data, 'message', 2000)
@@ -684,6 +698,7 @@ def enviar_sugestao_email():
 @app.route('/api/professores')
 @login_required
 def listar_professores_demonstrativos():
+    """Cria a lista pública de professores fictícios usada pelo carrossel da página do aluno."""
     if current_user.role != 'aluno':
         return jsonify({'error': 'O catálogo de contratação está disponível na área do aluno.'}), 403
     return jsonify({'professores': PROFESSORES_DEMONSTRATIVOS})
@@ -692,10 +707,11 @@ def listar_professores_demonstrativos():
 @app.route('/api/emails/contrato-docente', methods=['POST'])
 @login_required
 def enviar_solicitacao_contratacao_docente():
+    """Recebe uma solicitação demonstrativa de aula particular e envia a mensagem de teste."""
     if current_user.role != 'aluno':
         return jsonify({'error': 'Somente alunos podem solicitar aulas pelo catálogo.'}), 403
 
-    data = json_body()
+    data = obter_corpo_json()
     professor_id = texto_email(data, 'professor_id', 20)
     modalidade = texto_email(data, 'modalidade', 20)
     periodo = texto_email(data, 'periodo', 20)
@@ -739,8 +755,9 @@ def enviar_solicitacao_contratacao_docente():
 
 
 @app.route('/login', methods=['POST'])
-def login():
-    data = json_body()
+def entrar_usuario():
+    """Valida e-mail, senha e perfil; inicia a sessão somente quando todos correspondem."""
+    data = obter_corpo_json()
     email = str(data.get('email', '')).strip().lower()
     password = str(data.get('password', ''))
     role = str(data.get('role', 'aluno')).strip().lower()
@@ -771,7 +788,8 @@ def login():
 
 @app.route('/logout', methods=['GET', 'POST'])
 @login_required
-def logout():
+def encerrar_sessao():
+    """Remove o login ativo e informa ao navegador a página de acesso correspondente."""
     perfil = current_user.role
     logout_user()
     session.clear()
@@ -782,7 +800,8 @@ def logout():
 
 
 @app.route('/check-auth')
-def check_auth():
+def verificar_autenticacao():
+    """Retorna ao navegador se existe uma sessão ativa e quais dados básicos identificam o usuário."""
     if current_user.is_authenticated:
         return jsonify({'authenticated': True, 'user': {
             'id': current_user.id,

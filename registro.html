@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!--
+        Configuração básica da página de cadastro:
+        - lang="pt-BR" define português brasileiro;
+        - viewport mantém a largura correta em celulares;
+        - styles.css controla o visual da página;
+        - auth.js valida a confirmação da senha e envia os dados ao Flask.
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Registro - Horizonte Educacional</title>
@@ -27,8 +34,8 @@
 
                 <!-- Abas para selecionar o perfil de acesso -->
                 <div class="seletor-perfil" role="group" aria-label="Selecione seu perfil">
-                    <button type="button" class="aba-perfil ativa" data-role="aluno" aria-pressed="true">Sou Aluno</button>
-                    <button type="button" class="aba-perfil" data-role="professor" aria-pressed="false">Sou Professor</button>
+                    <button type="button" class="aba-perfil ativa" data-papel="aluno" aria-pressed="true">Sou Aluno</button>
+                    <button type="button" class="aba-perfil" data-papel="professor" aria-pressed="false">Sou Professor</button>
                 </div>
                 <input type="hidden" id="perfilUsuario" name="role" value="aluno">
 
@@ -71,10 +78,10 @@
                         <button
                             type="button"
                             class="btn-alternar-visibilidade"
-                            data-toggle-visibility="email"
-                            data-visible-type="email"
-                            data-hidden-type="password"
-                            data-field-label="e-mail"
+                            data-alternar-visibilidade="email"
+                            data-tipo-visivel="email"
+                            data-tipo-oculto="password"
+                            data-rotulo-campo="e-mail"
                             aria-label="Ocultar e-mail"
                             aria-pressed="true"
                         >
@@ -104,10 +111,10 @@
                         <button
                             type="button"
                             class="btn-alternar-visibilidade"
-                            data-toggle-visibility="senha"
-                            data-visible-type="text"
-                            data-hidden-type="password"
-                            data-field-label="senha"
+                            data-alternar-visibilidade="senha"
+                            data-tipo-visivel="text"
+                            data-tipo-oculto="password"
+                            data-rotulo-campo="senha"
                             aria-label="Mostrar senha"
                             aria-pressed="false"
                         >
@@ -137,10 +144,10 @@
                         <button
                             type="button"
                             class="btn-alternar-visibilidade"
-                            data-toggle-visibility="confirmacaoSenha"
-                            data-visible-type="text"
-                            data-hidden-type="password"
-                            data-field-label="confirmação da senha"
+                            data-alternar-visibilidade="confirmacaoSenha"
+                            data-tipo-visivel="text"
+                            data-tipo-oculto="password"
+                            data-rotulo-campo="confirmação da senha"
                             aria-label="Mostrar confirmação da senha"
                             aria-pressed="false"
                         >
@@ -167,7 +174,12 @@
         </div>
     </div>
 
-    <!-- Área de notificação (mostrada/ocultada pelo auth.js) -->
+    <!--
+        Área reservada para mensagens de sucesso ou erro.
+        O JavaScript auth.js altera esta área após o envio do cadastro.
+        role="status" permite que leitores de tela anunciem a mensagem,
+        enquanto aria-live="polite" evita interrupções bruscas da leitura.
+    -->
     <div id="areaNotificacao" class="notificacao" role="status" aria-live="polite" style="display: none;"></div>
 
     <script src="auth.js"></script>

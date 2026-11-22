@@ -27,19 +27,20 @@ function exibirNotificacao(mensagem, tipo = 'sucesso') {
 
 // ── ALTERNAR VISIBILIDADE DO CAMPO (olho) ─────────────────────────────
 // Inicializa todos os botões "Mostrar / Ocultar" da página.
-// Cada botão usa data-toggle-visibility para saber qual input controlar.
-document.querySelectorAll('[data-toggle-visibility]').forEach((botao) => {
-    const campoAlvo = document.getElementById(botao.dataset.toggleVisibility);
+// Cada botão usa o atributo personalizado em português
+// data-alternar-visibilidade para saber qual campo controlar.
+document.querySelectorAll('[data-alternar-visibilidade]').forEach((botao) => {
+    const campoAlvo = document.getElementById(botao.dataset.alternarVisibilidade);
     if (!campoAlvo) return;
 
     botao.addEventListener('click', () => {
         // Se o campo está oculto (tipo = hiddenType), torna visível, e vice-versa
-        const estaOculto = campoAlvo.type === botao.dataset.hiddenType;
-        campoAlvo.type = estaOculto ? botao.dataset.visibleType : botao.dataset.hiddenType;
+        const estaOculto = campoAlvo.type === botao.dataset.tipoOculto;
+        campoAlvo.type = estaOculto ? botao.dataset.tipoVisivel : botao.dataset.tipoOculto;
 
         // Atualiza o texto e os atributos de acessibilidade do botão
         botao.querySelector('span').textContent = estaOculto ? 'Ocultar' : 'Mostrar';
-        botao.setAttribute('aria-label', `${estaOculto ? 'Ocultar' : 'Mostrar'} ${botao.dataset.fieldLabel}`);
+        botao.setAttribute('aria-label', `${estaOculto ? 'Ocultar' : 'Mostrar'} ${botao.dataset.rotuloCampo}`);
         botao.setAttribute('aria-pressed', String(estaOculto));
     });
 });
@@ -50,7 +51,7 @@ const campoPerfil = document.getElementById('perfilUsuario');
 
 document.querySelectorAll('.aba-perfil').forEach((aba) => {
     aba.addEventListener('click', () => {
-        const perfilSelecionado = aba.dataset.role;
+        const perfilSelecionado = aba.dataset.papel;
         if (campoPerfil) campoPerfil.value = perfilSelecionado;
 
         document.querySelectorAll('.aba-perfil').forEach((outraAba) => {
@@ -81,15 +82,18 @@ async function enviarJSON(url, payload) {
 // ── VALIDAÇÃO DE SENHAS ───────────────────────────────────────────────
 // Verifica se a senha tem 8 caracteres e, quando há confirmação, se coincidem.
 // Retorna true se tudo estiver certo, false caso contrário.
+// Converte a validação de senhas em uma regra central:
+// - as duas versões precisam ter pelo menos 8 caracteres;
+// - a confirmação precisa ser exatamente igual à senha principal.
 function validarSenhas() {
-    const senha            = document.getElementById('senha').value;
-    const campoCofirmacao  = document.getElementById('confirmacaoSenha');
+    const senha = document.getElementById('senha').value;
+    const campoConfirmacao = document.getElementById('confirmacaoSenha');
 
     if (senha.length < 8) {
         exibirNotificacao('A senha precisa ter ao menos 8 caracteres', 'erro');
         return false;
     }
-    if (campoCofirmacao && senha !== campoCofirmacao.value) {
+    if (campoConfirmacao && senha !== campoConfirmacao.value) {
         exibirNotificacao('As senhas não coincidem', 'erro');
         return false;
     }

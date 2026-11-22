@@ -126,22 +126,22 @@ botaoSair?.addEventListener('click', async () => {
 
 
 // ── MENU MOBILE (hambúrguer) ──────────────────────────────────────────
-const btnMenuMobile  = document.querySelector('.btn-menu-mobile');
+const botaoMenuCelular = document.querySelector('.botao-menu-celular');
 const barraNavegacao = document.querySelector('.barra-navegacao');
 
 // Fecha o menu e restaura o ícone hambúrguer
 function fecharMenuMobile() {
     barraNavegacao?.classList.remove('ativa');
-    btnMenuMobile?.classList.remove('aberto');
-    btnMenuMobile?.setAttribute('aria-expanded', 'false');
+    botaoMenuCelular?.classList.remove('aberto');
+    botaoMenuCelular?.setAttribute('aria-expanded', 'false');
 }
 
-if (btnMenuMobile && barraNavegacao) {
+if (botaoMenuCelular && barraNavegacao) {
     // Alterna entre aberto e fechado ao clicar no hambúrguer
-    btnMenuMobile.addEventListener('click', () => {
+    botaoMenuCelular.addEventListener('click', () => {
         const estaAberto = barraNavegacao.classList.toggle('ativa');
-        btnMenuMobile.classList.toggle('aberto', estaAberto);
-        btnMenuMobile.setAttribute('aria-expanded', String(estaAberto));
+        botaoMenuCelular.classList.toggle('aberto', estaAberto);
+        botaoMenuCelular.setAttribute('aria-expanded', String(estaAberto));
     });
 
     // Fecha o menu ao clicar em qualquer link de navegação
@@ -151,7 +151,7 @@ if (btnMenuMobile && barraNavegacao) {
 
     // Fecha o menu ao clicar fora dele
     document.addEventListener('click', (evento) => {
-        if (!barraNavegacao.contains(evento.target) && !btnMenuMobile.contains(evento.target)) {
+        if (!barraNavegacao.contains(evento.target) && !botaoMenuCelular.contains(evento.target)) {
             fecharMenuMobile();
         }
     });
@@ -532,7 +532,7 @@ let resultadosAtuais = [];
 let indiceAtivo      = -1;
 let temporizadorDestaque = null;
 
-// Abre o painel de resultados (posiciona corretamente no mobile também)
+// Abre o painel de resultados e o posiciona corretamente em celulares
 function abrirPainelBusca() {
     const cabecalho = document.querySelector('header');
     if (cabecalho) {
@@ -725,18 +725,18 @@ document.querySelectorAll('.botao-comprar-lista').forEach(botao => {
 
 document.querySelectorAll('.botao-plano-demonstracao').forEach(botao => {
     botao.addEventListener('click', () => {
-        const modal = document.getElementById('modalAssinatura');
-        if (modal && typeof modal.showModal === 'function') {
-            modal.showModal();
-        } else if (modal) {
-            modal.setAttribute('open', '');
+        const janela = document.getElementById('janelaAssinatura');
+        if (janela && typeof janela.showModal === 'function') {
+            janela.showModal();
+        } else if (janela) {
+            janela.setAttribute('open', '');
         }
     });
 });
 
-const modalPropostaEscola = document.getElementById('modalPropostaEscola');
+const janelaPropostaEscola = document.getElementById('janelaPropostaEscola');
 const formPropostaEscola = document.getElementById('formPropostaEscola');
-const botaoFecharModalPropostaEscola = document.getElementById('botaoFecharModalPropostaEscola');
+const botaoFecharJanelaPropostaEscola = document.getElementById('botaoFecharJanelaPropostaEscola');
 const resultadoPropostaEscola = document.getElementById('resultadoPropostaEscola');
 
 async function enviarFormularioEmail(formulario, rota, resultado) {
@@ -784,10 +784,10 @@ async function enviarFormularioEmail(formulario, rota, resultado) {
 
 document.querySelectorAll('.botao-proposta-escola').forEach(botao => {
     botao.addEventListener('click', () => {
-        if (modalPropostaEscola && typeof modalPropostaEscola.showModal === 'function') {
-            modalPropostaEscola.showModal();
-        } else if (modalPropostaEscola) {
-            modalPropostaEscola.setAttribute('open', '');
+        if (janelaPropostaEscola && typeof janelaPropostaEscola.showModal === 'function') {
+            janelaPropostaEscola.showModal();
+        } else if (janelaPropostaEscola) {
+            janelaPropostaEscola.setAttribute('open', '');
         }
     });
 });
@@ -799,40 +799,40 @@ formPropostaEscola?.addEventListener('submit', async evento => {
     await enviarFormularioEmail(formPropostaEscola, '/api/emails/proposta', resultadoPropostaEscola);
 });
 
-botaoFecharModalPropostaEscola?.addEventListener('click', () => {
-    if (typeof modalPropostaEscola?.close === 'function') {
-        modalPropostaEscola.close();
+botaoFecharJanelaPropostaEscola?.addEventListener('click', () => {
+    if (typeof janelaPropostaEscola?.close === 'function') {
+        janelaPropostaEscola.close();
     } else {
-        modalPropostaEscola?.removeAttribute('open');
+        janelaPropostaEscola?.removeAttribute('open');
     }
 });
 
-modalPropostaEscola?.addEventListener('click', evento => {
-    if (evento.target === modalPropostaEscola && typeof modalPropostaEscola.close === 'function') {
-        modalPropostaEscola.close();
+janelaPropostaEscola?.addEventListener('click', evento => {
+    if (evento.target === janelaPropostaEscola && typeof janelaPropostaEscola.close === 'function') {
+        janelaPropostaEscola.close();
     }
 });
 
-const modalSugestoes = document.getElementById('modalSugestoes');
+const janelaSugestoes = document.getElementById('janelaSugestoes');
 const formSugestoes = document.getElementById('formSugestoes');
 const resultadoSugestoes = document.getElementById('resultadoSugestoes');
 
 document.querySelectorAll('[data-abrir-sugestoes]').forEach(link => {
     link.addEventListener('click', evento => {
         evento.preventDefault();
-        if (modalSugestoes && typeof modalSugestoes.showModal === 'function') {
-            modalSugestoes.showModal();
-        } else if (modalSugestoes) {
-            modalSugestoes.setAttribute('open', '');
+        if (janelaSugestoes && typeof janelaSugestoes.showModal === 'function') {
+            janelaSugestoes.showModal();
+        } else if (janelaSugestoes) {
+            janelaSugestoes.setAttribute('open', '');
         }
     });
 });
 
-document.getElementById('botaoFecharModalSugestoes')?.addEventListener('click', () => {
-    if (typeof modalSugestoes?.close === 'function') {
-        modalSugestoes.close();
+document.getElementById('botaoFecharJanelaSugestoes')?.addEventListener('click', () => {
+    if (typeof janelaSugestoes?.close === 'function') {
+        janelaSugestoes.close();
     } else {
-        modalSugestoes?.removeAttribute('open');
+        janelaSugestoes?.removeAttribute('open');
     }
 });
 
@@ -842,9 +842,9 @@ formSugestoes?.addEventListener('submit', async evento => {
     await enviarFormularioEmail(formSugestoes, '/api/emails/sugestoes', resultadoSugestoes);
 });
 
-modalSugestoes?.addEventListener('click', evento => {
-    if (evento.target === modalSugestoes && typeof modalSugestoes.close === 'function') {
-        modalSugestoes.close();
+janelaSugestoes?.addEventListener('click', evento => {
+    if (evento.target === janelaSugestoes && typeof janelaSugestoes.close === 'function') {
+        janelaSugestoes.close();
     }
 });
 
@@ -856,7 +856,7 @@ const botaoDocenteAnterior = document.getElementById('botaoDocenteAnterior');
 const botaoDocenteProximo = document.getElementById('botaoDocenteProximo');
 const filtroAreaDocentes = document.getElementById('filtroAreaDocentes');
 const buscaDocentes = document.getElementById('buscaDocentes');
-const modalContratarDocente = document.getElementById('modalContratarDocente');
+const janelaContratarDocente = document.getElementById('janelaContratarDocente');
 const formContratarDocente = document.getElementById('formContratarDocente');
 const resultadoContratacaoDocente = document.getElementById('resultadoContratacaoDocente');
 const modalidadeContratacaoDocente = document.getElementById('modalidadeContratacaoDocente');
@@ -869,7 +869,7 @@ function formatarMoedaDocente(valor) {
 }
 
 function renderizarPrecosDocente(docente) {
-    const corpoTabela = document.getElementById('precosDocenteModal');
+    const corpoTabela = document.getElementById('precosDocenteJanela');
     if (!corpoTabela) return;
     corpoTabela.textContent = '';
 
@@ -903,17 +903,17 @@ function textoNormalizadoDocente(texto) {
 
 function abrirPerfilDocente(docente) {
     const campos = {
-        nomeDocenteModal: docente.nome,
-        disciplinaDocenteModal: docente.disciplina,
-        graduacaoDocenteModal: docente.graduacao,
-        especializacaoDocenteModal: docente.especializacao,
-        formacaoComplementarDocenteModal: docente.formacao_complementar,
-        universidadeDocenteModal: `${docente.universidade} (instituição fictícia)`,
-        areaDocenteModal: docente.area_atuacao,
-        telefoneDocenteModal: docente.telefone,
-        emailDocenteModal: docente.email,
-        whatsappDocenteModal: docente.whatsapp,
-        pixDocenteModal: docente.pix
+        nomeDocenteJanela: docente.nome,
+        disciplinaDocenteJanela: docente.disciplina,
+        graduacaoDocenteJanela: docente.graduacao,
+        especializacaoDocenteJanela: docente.especializacao,
+        formacaoComplementarDocenteJanela: docente.formacao_complementar,
+        universidadeDocenteJanela: `${docente.universidade} (instituição fictícia)`,
+        areaDocenteJanela: docente.area_atuacao,
+        telefoneDocenteJanela: docente.telefone,
+        emailDocenteJanela: docente.email,
+        whatsappDocenteJanela: docente.whatsapp,
+        pixDocenteJanela: docente.pix
     };
 
     Object.entries(campos).forEach(([id, valor]) => {
@@ -921,10 +921,10 @@ function abrirPerfilDocente(docente) {
         if (elemento) elemento.textContent = valor;
     });
 
-    const avatar = document.getElementById('avatarDocenteModal');
-    const titulo = document.getElementById('tituloModalContratarDocente');
+    const avatar = document.getElementById('avatarDocenteJanela');
+    const titulo = document.getElementById('tituloJanelaContratarDocente');
     const idDocente = document.getElementById('idDocenteContratacao');
-    if (!avatar || !titulo || !idDocente || !formContratarDocente || !modalContratarDocente) return;
+    if (!avatar || !titulo || !idDocente || !formContratarDocente || !janelaContratarDocente) return;
 
     avatar.src = docente.imagem;
     avatar.alt = `Foto ilustrativa de ${docente.nome}`;
@@ -935,10 +935,10 @@ function abrirPerfilDocente(docente) {
     renderizarPrecosDocente(docente);
     atualizarValorSelecionadoDocente(docente);
 
-    if (typeof modalContratarDocente.showModal === 'function') {
-        modalContratarDocente.showModal();
+    if (typeof janelaContratarDocente.showModal === 'function') {
+        janelaContratarDocente.showModal();
     } else {
-        modalContratarDocente.setAttribute('open', '');
+        janelaContratarDocente.setAttribute('open', '');
     }
 }
 
@@ -1110,17 +1110,17 @@ periodoContratacaoDocente?.addEventListener('change', () => {
     if (docente) atualizarValorSelecionadoDocente(docente);
 });
 
-document.getElementById('botaoFecharModalContratarDocente')?.addEventListener('click', () => {
-    if (typeof modalContratarDocente?.close === 'function') {
-        modalContratarDocente.close();
+document.getElementById('botaoFecharJanelaContratarDocente')?.addEventListener('click', () => {
+    if (typeof janelaContratarDocente?.close === 'function') {
+        janelaContratarDocente.close();
     } else {
-        modalContratarDocente?.removeAttribute('open');
+        janelaContratarDocente?.removeAttribute('open');
     }
 });
 
-modalContratarDocente?.addEventListener('click', evento => {
-    if (evento.target === modalContratarDocente && typeof modalContratarDocente.close === 'function') {
-        modalContratarDocente.close();
+janelaContratarDocente?.addEventListener('click', evento => {
+    if (evento.target === janelaContratarDocente && typeof janelaContratarDocente.close === 'function') {
+        janelaContratarDocente.close();
     }
 });
 
@@ -1134,9 +1134,9 @@ formContratarDocente?.addEventListener('submit', async evento => {
     );
 });
 
-const modalAssinatura = document.getElementById('modalAssinatura');
+const janelaAssinatura = document.getElementById('janelaAssinatura');
 const formAssinaturaTeste = document.getElementById('formAssinaturaTeste');
-const botaoFecharModalAssinatura = document.getElementById('botaoFecharModalAssinatura');
+const botaoFecharJanelaAssinatura = document.getElementById('botaoFecharJanelaAssinatura');
 const resultadoAssinaturaTeste = document.getElementById('resultadoAssinaturaTeste');
 
 formAssinaturaTeste?.addEventListener('submit', evento => {
@@ -1154,17 +1154,17 @@ formAssinaturaTeste?.addEventListener('submit', evento => {
     resultadoAssinaturaTeste.textContent = `Teste concluído para ${email} usando ${metodo}. Nenhuma cobrança foi realizada.`;
 });
 
-botaoFecharModalAssinatura?.addEventListener('click', () => {
-    if (typeof modalAssinatura?.close === 'function') {
-        modalAssinatura.close();
+botaoFecharJanelaAssinatura?.addEventListener('click', () => {
+    if (typeof janelaAssinatura?.close === 'function') {
+        janelaAssinatura.close();
     } else {
-        modalAssinatura?.removeAttribute('open');
+        janelaAssinatura?.removeAttribute('open');
     }
 });
 
-modalAssinatura?.addEventListener('click', evento => {
-    if (evento.target === modalAssinatura && typeof modalAssinatura.close === 'function') {
-        modalAssinatura.close();
+janelaAssinatura?.addEventListener('click', evento => {
+    if (evento.target === janelaAssinatura && typeof janelaAssinatura.close === 'function') {
+        janelaAssinatura.close();
     }
 });
 

@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
+    <!--
+        Configuração básica da página:
+        - lang="pt-BR" informa o idioma da interface;
+        - viewport permite responsividade em telas pequenas;
+        - os arquivos externos fornecem Bootstrap, ícones e fonte;
+        - auth.js envia os dados de login ao servidor Flask.
+    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login do Professor - Horizonte Educacional</title>
@@ -44,10 +51,10 @@
                         <button
                             type="button"
                             class="btn-alternar-visibilidade"
-                            data-toggle-visibility="email"
-                            data-visible-type="email"
-                            data-hidden-type="password"
-                            data-field-label="e-mail"
+                            data-alternar-visibilidade="email"
+                            data-tipo-visivel="email"
+                            data-tipo-oculto="password"
+                            data-rotulo-campo="e-mail"
                             aria-label="Ocultar e-mail"
                             aria-pressed="true"
                         >
@@ -77,10 +84,10 @@
                         <button
                             type="button"
                             class="btn-alternar-visibilidade"
-                            data-toggle-visibility="senha"
-                            data-visible-type="text"
-                            data-hidden-type="password"
-                            data-field-label="senha"
+                            data-alternar-visibilidade="senha"
+                            data-tipo-visivel="text"
+                            data-tipo-oculto="password"
+                            data-rotulo-campo="senha"
                             aria-label="Mostrar senha"
                             aria-pressed="false"
                         >
