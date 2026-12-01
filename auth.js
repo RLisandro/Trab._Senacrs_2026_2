@@ -1,5 +1,5 @@
 // ======================================================================
-// Horizonte Educacional — login por perfil e cadastro
+// Educação é Mais — login por perfil e cadastro
 //
 // Quem protege as páginas é o servidor (app.py); aqui só enviamos os
 // formulários para as rotas /login e /register do Flask.

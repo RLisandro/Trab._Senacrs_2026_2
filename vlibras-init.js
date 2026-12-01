@@ -1,4 +1,4 @@
-// Horizonte Educacional — VLibras Widget (Suíte VLibras / Governo Federal)
+// Educação é Mais — VLibras Widget (Suíte VLibras / Governo Federal)
 // Documentação: https://vlibras.gov.br/doc/widget/installation/webpageintegration.html
 (function iniciarVLibras() {
     if (window.__horizonteVLibrasIniciado) {

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -7,16 +7,18 @@
     <meta name="description"
         content="Portal educacional com conteúdo de História, Filosofia, Sociologia e Geografia">
     <meta name="keywords" content="educacional, história, filosofia, sociologia, geografia, educação">
-    <meta name="author" content="Horizonte Educacional">
+    <meta name="author" content="Educação é Mais">
     <meta name="robots" content="index, follow">
-    <title>Horizonte Educacional - Área do Aluno</title>
+    <meta name="theme-color" content="#285b49">
+    <title>Educação é Mais - Área do Aluno</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 
 <body data-perfil="aluno">
+    <a class="skip-link" href="#conteudoPrincipal">Pular para o conteúdo principal</a>
     <!--
         Página inicial da área do aluno.
         O atributo data-perfil permite que script.js confirme no servidor
@@ -33,12 +35,12 @@
             <!-- Logo / marca do portal -->
             <div id="logo">
                 <a href="#inicio" aria-label="Ir para o início">
-                    <img src="imagem/logotipo.png" alt="Horizonte Educacional" class="logo-imagem" width="240" height="60">
+                    <img src="/imagem/logotipo.png" alt="Educação é Mais" class="logo-imagem">
                 </a>
             </div>
 
             <!-- Navegação principal -->
-            <nav class="barra-navegacao" aria-label="Navegação principal">
+            <nav id="barraNavegacao" class="barra-navegacao" aria-label="Navegação principal">
                 <ul class="menu-links">
                     <li><a href="#inicio"><i class="bi bi-house-door-fill"></i> Início</a></li>
                     <li><a href="#historia"><i class="bi bi-bank"></i> História</a></li>
@@ -80,7 +82,7 @@
             </div>
 
             <!-- Botão hambúrguer (visível apenas no celular) -->
-            <button class="botao-menu-celular" aria-label="Menu">
+            <button class="botao-menu-celular" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="barraNavegacao">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -89,14 +91,14 @@
     <!-- =============================================
          CONTEÚDO PRINCIPAL
          ============================================= -->
-    <main>
+    <main id="conteudoPrincipal">
 
         <!-- ── SEÇÃO HERO (banner de boas-vindas) ──────── -->
         <section id="inicio" class="secao-banner">
             <div class="banner-sobreposicao"></div>
             <div class="conteudo-banner">
                 <span class="etiqueta-banner">
-                    <i class="bi bi-mortarboard-fill"></i> Horizonte Educacional
+                    <i class="bi bi-mortarboard-fill"></i> Educação é Mais
                 </span>
                 <h1>Explore o Mundo <span class="destaque">Educacional</span></h1>
                 <p>Leituras guiadas de História, Filosofia, Sociologia e Geografia Humana</p>
@@ -124,9 +126,9 @@
             <div class="grade-cartoes">
 
                 <!-- Cartão: História -->
-                <div class="cartao card shadow-sm" id="historia">
+                <article class="cartao card shadow-sm" id="historia">
                     <div class="cartao-imagem" data-carrossel-materia="historia" role="group" aria-label="Imagens de História">
-                        <img src="imagem/historia.jpg" alt="História - da Antiguidade ao Mundo Contemporâneo">
+                        <img src="/imagem/historia.jpg" alt="História - da Antiguidade ao Mundo Contemporâneo">
                         <div class="cartao-icone"><i class="bi bi-bank"></i></div>
                     </div>
                     <div class="cartao-corpo">
@@ -140,12 +142,12 @@
                         </ul>
                         <a href="#historia" class="cartao-btn">Explorar <i class="bi bi-arrow-right"></i></a>
                     </div>
-                </div>
+                </article>
 
                 <!-- Cartão: Filosofia -->
-                <div class="cartao card shadow-sm" id="filosofia">
+                <article class="cartao card shadow-sm" id="filosofia">
                     <div class="cartao-imagem" data-carrossel-materia="filosofia" role="group" aria-label="Imagens de Filosofia">
-                        <img src="imagem/filosofia.jpg" alt="Filosofia - Pensamento e Reflexão Crítica">
+                        <img src="/imagem/filosofia.jpg" alt="Filosofia - Pensamento e Reflexão Crítica">
                         <div class="cartao-icone"><i class="bi bi-lightbulb-fill"></i></div>
                     </div>
                     <div class="cartao-corpo">
@@ -159,12 +161,12 @@
                         </ul>
                         <a href="#filosofia" class="cartao-btn">Explorar <i class="bi bi-arrow-right"></i></a>
                     </div>
-                </div>
+                </article>
 
                 <!-- Cartão: Sociologia -->
-                <div class="cartao card shadow-sm" id="sociologia">
+                <article class="cartao card shadow-sm" id="sociologia">
                     <div class="cartao-imagem" data-carrossel-materia="sociologia" role="group" aria-label="Imagens de Sociologia">
-                        <img src="imagem/sociologia.jpg" alt="Sociologia - Compreendendo a Sociedade">
+                        <img src="/imagem/sociologia.jpg" alt="Sociologia - Compreendendo a Sociedade">
                         <div class="cartao-icone"><i class="bi bi-people-fill"></i></div>
                     </div>
                     <div class="cartao-corpo">
@@ -178,12 +180,12 @@
                         </ul>
                         <a href="#sociologia" class="cartao-btn">Explorar <i class="bi bi-arrow-right"></i></a>
                     </div>
-                </div>
+                </article>
 
                 <!-- Cartão: Geografia -->
-                <div class="cartao card shadow-sm" id="geografia">
+                <article class="cartao card shadow-sm" id="geografia">
                     <div class="cartao-imagem" data-carrossel-materia="geografia" role="group" aria-label="Imagens de Geografia">
-                        <img src="imagem/geografia.jpg" alt="Geografia Humana - Espaço e Sociedade">
+                        <img src="/imagem/geografia.jpg" alt="Geografia Humana - Espaço e Sociedade">
                         <div class="cartao-icone"><i class="bi bi-globe-americas"></i></div>
                     </div>
                     <div class="cartao-corpo">
@@ -197,7 +199,7 @@
                         </ul>
                         <a href="#geografia" class="cartao-btn">Explorar <i class="bi bi-arrow-right"></i></a>
                     </div>
-                </div>
+                </article>
 
             </div>
         </section>
@@ -336,23 +338,23 @@
 
             <!-- Coluna: marca + redes sociais -->
             <div class="coluna-rodape marca-rodape">
-                <img src="imagem/logotipo.png" alt="Horizonte Educacional" class="logo-rodape">
+                <img src="/imagem/logotipo.png" alt="Educação é Mais" class="logo-rodape">
                 <p>Seu guia completo de estudos educacionais. Aprender nunca foi tão acessível.</p>
-                <div class="redes-sociais" aria-label="Redes sociais do portal">
+                <nav class="redes-sociais" aria-label="Redes sociais do portal">
                     <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Instagram" title="Instagram">
                         <i class="bi bi-instagram"></i>
                     </a>
-                    <a href="https://web.whatsapp.com/send?text=Olá%20do%20Horizonte%20Educacional!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                    <a href="https://web.whatsapp.com/send?text=Olá%20do%20Educa%C3%A7%C3%A3o%20%C3%A9%20Mais!" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
                         <i class="bi bi-whatsapp"></i>
                     </a>
                     <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Abrir Facebook" title="Facebook">
                         <i class="bi bi-facebook"></i>
                     </a>
-                </div>
+                </nav>
             </div>
 
             <!-- Coluna: links das disciplinas -->
-            <div class="coluna-rodape">
+            <nav class="coluna-rodape" aria-label="Disciplinas">
                 <h4><i class="bi bi-book"></i> Disciplinas</h4>
                 <ul>
                     <li><a href="#historia"><i class="bi bi-chevron-right"></i> História</a></li>
@@ -360,10 +362,10 @@
                     <li><a href="#sociologia"><i class="bi bi-chevron-right"></i> Sociologia</a></li>
                     <li><a href="#geografia"><i class="bi bi-chevron-right"></i> Geografia Humana</a></li>
                 </ul>
-            </div>
+            </nav>
 
             <!-- Coluna: links úteis -->
-            <div class="coluna-rodape">
+            <nav class="coluna-rodape" aria-label="Links úteis">
                 <h4><i class="bi bi-link-45deg"></i> Links Úteis</h4>
                 <ul>
                     <li><a href="#inicio"><i class="bi bi-chevron-right"></i> Início</a></li>
@@ -373,7 +375,7 @@
                         <i class="bi bi-envelope"></i> Enviar sugestões
                     </a></li>
                 </ul>
-            </div>
+            </nav>
         </div>
 
         <!-- Bloco "Sobre nós" expansível -->
@@ -382,12 +384,12 @@
                 <i class="bi bi-mortarboard-fill"></i> Sobre nós
                 <i class="bi bi-chevron-down icone-expandir" aria-hidden="true"></i>
             </summary>
-            <p>O Horizonte Educacional é uma proposta educacional para apoiar estudantes no estudo de História, Filosofia, Sociologia e Geografia Humana. O site reúne leituras organizadas, linha do tempo, busca e materiais para leitura offline, aproximando tecnologia e aprendizagem crítica.</p>
+            <p>O Educação é Mais é uma proposta educacional para apoiar estudantes no estudo de História, Filosofia, Sociologia e Geografia Humana. O site reúne leituras organizadas, linha do tempo, busca e materiais para leitura offline, aproximando tecnologia e aprendizagem crítica.</p>
         </details>
 
         <!-- Faixa inferior do rodapé com copyright -->
         <div class="faixa-direitos">
-            <p>&copy; 2026 Horizonte Educacional. Todos os direitos reservados. | Feito com <i class="bi bi-heart-fill icone-coracao"></i> para a educação</p>
+            <p>&copy; 2026 Educação é Mais. Todos os direitos reservados. | Feito com <i class="bi bi-heart-fill icone-coracao"></i> para a educação</p>
         </div>
     </footer>
 
@@ -487,8 +489,8 @@
         </form>
     </dialog>
 
-    <script src="script.js"></script>
-    <script src="vlibras-init.js" defer></script>
+    <script src="/script.js"></script>
+    <script src="/vlibras-init.js" defer></script>
 </body>
 
 </html>

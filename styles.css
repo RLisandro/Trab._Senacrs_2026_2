@@ -88,7 +88,31 @@
     box-sizing: border-box;
 }
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 2000;
+    padding: 0.75rem 1rem;
+    border-radius: var(--borda-arredondada-p);
+    background: var(--cor-branca);
+    color: var(--cor-primaria-escura);
+    font-weight: 700;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
 
 body {
     font-family: 'Inter', 'Roboto', sans-serif;
@@ -387,6 +411,7 @@ header {
     justify-content: center;
     text-align: center;
     overflow: hidden;
+    max-width: 100%;
 }
 
 /* Brilho radial decorativo no fundo */
@@ -539,6 +564,8 @@ header {
 .secao-categorias {
     padding: 5rem 1.5rem;
     background: var(--cor-fundo-claro);
+    max-width: 100%;
+    overflow: hidden;
 }
 
 /* Grade 2×2 dos cartões de disciplina */
@@ -559,6 +586,8 @@ header {
     transition: transform var(--transicao), box-shadow var(--transicao);
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
 }
 .cartao:hover {
     transform: translateY(-6px);
@@ -671,7 +700,7 @@ header {
 /* Grade responsiva de cartões de recurso */
 .grade-recursos {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
     max-width: 1100px;
     margin: 0 auto;
@@ -710,7 +739,13 @@ header {
 }
 
 .item-recurso h3 { color: var(--cor-primaria); font-size: 1rem; margin-bottom: 0.5rem; }
-.item-recurso p  { color: var(--cor-texto-suave); font-size: 0.88rem; }
+.item-recurso p  { color: var(--cor-texto-suave); font-size: 0.88rem; overflow-wrap: break-word; word-wrap: break-word; }
+
+/* Evita texto quebrando no meio e previne item sozinho nos grids */
+p, h1, h2, h3, h4, h5, h6, span, li, td, th {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
 
 
 /* ── 10. LINHA DO TEMPO ──────────────────────────────── */
@@ -821,6 +856,8 @@ footer {
     background: var(--cor-primaria-escura);
     color: rgba(255,255,255,0.75);
     padding: 4rem 1.5rem 0;
+    max-width: 100%;
+    overflow: hidden;
 }
 
 /* Grade interna do rodapé (marca + disciplinas + links) */
@@ -1254,14 +1291,23 @@ footer {
 
 /* Navegação e blocos da área exclusiva do professor */
 .navegacao-area-professor {
+    max-width: 1100px;
+    margin: 0 auto 2.5rem;
+}
+.navegacao-area-professor ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.6rem;
-    max-width: 1100px;
-    margin: 0 auto 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 .navegacao-area-professor a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
     padding: 0.55rem 0.85rem;
     border: 1px solid var(--cor-borda);
     border-radius: 999px;
@@ -1388,7 +1434,11 @@ footer {
 }
 .btn-secundario:hover { background: #c9dce8; }
 
-.grade-materiais-professor,
+.grade-materiais-professor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
 .grade-planos-professor {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1406,6 +1456,7 @@ footer {
     background: var(--cor-branca);
     box-shadow: var(--sombra-pequena);
 }
+.cartao-material-professor { flex: 1 1 320px; }
 .cartao-material-professor h4,
 .cartao-plano-professor h4 {
     color: var(--cor-primaria);
@@ -1495,6 +1546,8 @@ footer {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.75rem;
+    padding: 0;
+    list-style: none;
 }
 .instituicao-demonstrativa {
     min-width: 0;
@@ -1704,6 +1757,10 @@ footer {
     .botao-menu-celular { order: 2; display: flex; flex: 0 0 40px; margin-left: 0; }
 }
 
+@media (max-width: 999px) {
+    .grade-recursos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 900px) {
     /* Rodapé vira 2 colunas */
     .conteudo-rodape { grid-template-columns: 1fr 1fr; }
@@ -1716,6 +1773,17 @@ footer {
     #cabecalho { flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem; }
     #logo { order: 0; flex: 1 1 0; min-width: 0; }
     .logo-imagem { width: min(190px, 100%); height: auto; }
+
+    /* Centraliza o conteúdo do rodapé em telas menores */
+    .conteudo-rodape { text-align: center; }
+    .marca-rodape { display: flex; flex-direction: column; align-items: center; }
+    .marca-rodape p { margin-left: auto; margin-right: auto; }
+    .redes-sociais { justify-content: center; }
+    .coluna-rodape h4 { justify-content: center; }
+    .coluna-rodape ul { padding: 0; }
+    .coluna-rodape ul li a { justify-content: center; }
+    .sobre-nos summary { text-align: center; }
+    .sobre-nos p { margin-left: auto; margin-right: auto; }
 
     /* Navegação fica escondida e abre ao clicar no hambúrguer */
     .barra-navegacao { order: 3; flex: 1 0 100%; width: 100%; display: none; }
@@ -1798,6 +1866,7 @@ footer {
 }
 
 @media (max-width: 480px) {
+    .grade-recursos { grid-template-columns: minmax(0, 1fr); }
     .grade-escolas-parceiras { grid-template-columns: minmax(0, 1fr); }
     .botoes-banner { flex-direction: column; align-items: center; }
     .estatisticas-banner { flex-wrap: wrap; gap: 0.75rem; }
@@ -1874,11 +1943,11 @@ footer {
     .notificacao { right: 1rem; bottom: 1rem; left: 1rem; text-align: center; }
 
     .bloco-area-professor { margin-top: 2.5rem; }
-    .navegacao-area-professor { gap: 0.4rem; }
-    .navegacao-area-professor a { flex: 1 1 45%; padding: 0.5rem; font-size: 0.78rem; }
+    .navegacao-area-professor ul { gap: 0.4rem; }
+    .navegacao-area-professor li { flex: 1 1 45%; }
+    .navegacao-area-professor a { padding: 0.5rem; font-size: 0.78rem; }
     .cartao-professor-destaque { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
     .foto-professor-demonstracao { min-height: 145px; }
-    .grade-materiais-professor,
     .grade-planos-professor { grid-template-columns: minmax(0, 1fr); }
     .grade-escolas-parceiras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .escolas-parceiras { grid-template-columns: minmax(0, 1fr); padding: 1rem; }
@@ -1890,6 +1959,51 @@ footer {
     .janela-professor { width: calc(100vw - 1rem); padding: 1rem; }
     .filtros-docentes,
     .dados-docente-janelas { grid-template-columns: minmax(0, 1fr); }
+
+    /* VLibras não deve ultrapassar a largura da tela */
+    .vw-plugin-wrapper {
+        max-width: 100vw;
+        overflow-x: hidden;
+    }
+}
+
+/* Telas muito pequenas (smartphones antigos, 320px–360px) */
+@media (max-width: 360px) {
+    .secao-categorias,
+    .secao-recursos,
+    .secao-linha-tempo,
+    .secao-leitura,
+    .secao-professor,
+    .secao-docentes { padding: 2rem 0.75rem; }
+
+    .conteudo-banner { padding: 1.5rem 0.75rem; }
+    .conteudo-banner h1 { font-size: 1.6rem; }
+
+    .grade-cartoes { gap: 0.75rem; }
+    .cartao-imagem { height: 140px; }
+
+    .cartao-corpo { padding: 0.85rem; }
+    .cartao-corpo h3 { font-size: 1.05rem; }
+
+    .grade-recursos { gap: 0.75rem; }
+    .item-recurso { padding: 1rem 0.75rem; }
+    .icone-recurso { width: 46px; height: 46px; font-size: 1.1rem; }
+
+    #campoBusca { font-size: 0.8rem; }
+
+    .btn-sair { padding: 0.35rem 0.6rem; font-size: 0.75rem; }
+    .nome-usuario { font-size: 0.75rem; }
+
+    .pagina-leitura { padding: 8mm; }
+    .pagina-leitura h3 { font-size: 16pt; }
+
+    .container-autenticacao { padding: 0.5rem; min-width: 0; }
+    .caixa-autenticacao { padding: 1.25rem; }
+
+    footer { padding: 2rem 0.75rem 0; }
+    .conteudo-rodape { gap: 1.5rem; }
+
+    .notificacao { font-size: 0.82rem; padding: 0.75rem 1rem; }
 }
 
 

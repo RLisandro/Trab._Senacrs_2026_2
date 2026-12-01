@@ -1,5 +1,5 @@
 // ======================================================================
-// Horizonte Educacional — script compartilhado das páginas iniciais
+// Educação é Mais — script compartilhado das páginas iniciais
 //
 // O login/cadastro é feito pelo Flask (auth.js nas telas de login e
 // registro). Aqui só verificamos a sessão e cuidamos da interface.
@@ -91,12 +91,12 @@ async function verificarAutenticacao() {
             window.history.replaceState(null, '', enderecoAtualizado);
 
             const mensagemBoasVindas = dados.tipoBoasVindas === 'login'
-                ? `${saudacao}! Login realizado com sucesso. Que bom ter você de volta ao Horizonte Educacional.`
+                ? `${saudacao}! Login realizado com sucesso. Que bom ter você de volta ao Educação é Mais.`
                 : `${saudacao}! ${genero === 'feminino'
-                    ? 'Seja bem-vinda ao Horizonte Educacional.'
+                    ? 'Seja bem-vinda ao Educação é Mais.'
                     : genero === 'masculino'
-                        ? 'Seja bem-vindo ao Horizonte Educacional.'
-                        : 'Boas-vindas ao Horizonte Educacional.'}`;
+                        ? 'Seja bem-vindo ao Educação é Mais.'
+                        : 'Boas-vindas ao Educação é Mais.'}`;
             exibirNotificacao(
                 mensagemBoasVindas,
                 'sucesso',
@@ -142,6 +142,10 @@ if (botaoMenuCelular && barraNavegacao) {
         const estaAberto = barraNavegacao.classList.toggle('ativa');
         botaoMenuCelular.classList.toggle('aberto', estaAberto);
         botaoMenuCelular.setAttribute('aria-expanded', String(estaAberto));
+        botaoMenuCelular.setAttribute(
+            'aria-label',
+            estaAberto ? 'Fechar menu' : 'Abrir menu'
+        );
     });
 
     // Fecha o menu ao clicar em qualquer link de navegação
@@ -160,28 +164,28 @@ if (botaoMenuCelular && barraNavegacao) {
 // ── CARROSSEIS DE IMAGENS DAS MATÉRIAS (página do aluno) ─────────────
 const imagensPorMateria = {
     historia: [
-        { src: 'imagem/historia.jpg', alt: 'Ilustração sobre diferentes períodos da História' },
-        { src: 'imagem/historia-castelo.jpg', alt: 'Castelo de Segóvia, exemplo de arquitetura medieval' },
-        { src: 'imagem/historia-renascimento.jpg', alt: 'Homem Vitruviano, estudo de Leonardo da Vinci no Renascimento' },
-        { src: 'imagem/historia-revolucao-industrial.jpg', alt: 'Fábrica de tecelagem durante a Revolução Industrial' }
+        { src: '/imagem/historia.jpg', alt: 'Ilustração sobre diferentes períodos da História' },
+        { src: '/imagem/historia-castelo.jpg', alt: 'Castelo de Segóvia, exemplo de arquitetura medieval' },
+        { src: '/imagem/historia-renascimento.jpg', alt: 'Homem Vitruviano, estudo de Leonardo da Vinci no Renascimento' },
+        { src: '/imagem/historia-revolucao-industrial.jpg', alt: 'Fábrica de tecelagem durante a Revolução Industrial' }
     ],
     filosofia: [
-        { src: 'imagem/filosofia.jpg', alt: 'Ilustração sobre reflexão e pensamento filosófico' },
-        { src: 'imagem/filosofia-socrates.jpg', alt: 'Busto de Sócrates, filósofo da Grécia Antiga' },
-        { src: 'imagem/filosofia-platao.jpg', alt: 'Busto de Platão, filósofo da Grécia Antiga' },
-        { src: 'imagem/filosofia-aristoteles.jpg', alt: 'Busto de Aristóteles, filósofo da Grécia Antiga' }
+        { src: '/imagem/filosofia.jpg', alt: 'Ilustração sobre reflexão e pensamento filosófico' },
+        { src: '/imagem/filosofia-socrates.jpg', alt: 'Busto de Sócrates, filósofo da Grécia Antiga' },
+        { src: '/imagem/filosofia-platao.jpg', alt: 'Busto de Platão, filósofo da Grécia Antiga' },
+        { src: '/imagem/filosofia-aristoteles.jpg', alt: 'Busto de Aristóteles, filósofo da Grécia Antiga' }
     ],
     sociologia: [
-        { src: 'imagem/sociologia.jpg', alt: 'Ilustração sobre relações e grupos sociais' },
-        { src: 'imagem/sociologia-movimentos-sociais.jpg', alt: 'Manifestação pública no Rio de Janeiro' },
-        { src: 'imagem/sociologia-urbanizacao.jpg', alt: 'Vista urbana de Guangzhou e da Torre Canton' },
-        { src: 'imagem/sociologia-cultura.jpg', alt: 'Pintura rupestre de bisão na caverna de Altamira' }
+        { src: '/imagem/sociologia.jpg', alt: 'Ilustração sobre relações e grupos sociais' },
+        { src: '/imagem/sociologia-movimentos-sociais.jpg', alt: 'Manifestação pública no Rio de Janeiro' },
+        { src: '/imagem/sociologia-urbanizacao.jpg', alt: 'Vista urbana de Guangzhou e da Torre Canton' },
+        { src: '/imagem/sociologia-cultura.jpg', alt: 'Pintura rupestre de bisão na caverna de Altamira' }
     ],
     geografia: [
-        { src: 'imagem/geografia.jpg', alt: 'Ilustração de mapa-múndi e paisagens humanizadas' },
-        { src: 'imagem/geografia-terra.jpg', alt: 'Imagem de satélite do planeta Terra' },
-        { src: 'imagem/geografia-montanha.jpg', alt: 'Face norte do Monte Everest' },
-        { src: 'imagem/geografia-rio.jpg', alt: 'Barco navegando pelo rio Mekong' }
+        { src: '/imagem/geografia.jpg', alt: 'Ilustração de mapa-múndi e paisagens humanizadas' },
+        { src: '/imagem/geografia-terra.jpg', alt: 'Imagem de satélite do planeta Terra' },
+        { src: '/imagem/geografia-montanha.jpg', alt: 'Face norte do Monte Everest' },
+        { src: '/imagem/geografia-rio.jpg', alt: 'Barco navegando pelo rio Mekong' }
     ]
 };
 
@@ -707,7 +711,7 @@ document.querySelectorAll('a[href="#sobre"]').forEach((link) => {
 function baixarMaterialPdf(chave) {
     const ancora = document.createElement('a');
     ancora.href = `/materiais/${encodeURIComponent(chave)}.pdf`;
-    ancora.download = `${chave}-horizonte-educacional.pdf`;
+    ancora.download = `${chave}-educacao-mais.pdf`;
     document.body.appendChild(ancora);
     ancora.click();
     ancora.remove();
@@ -1287,7 +1291,7 @@ if (instituicoesDemonstrativas.length) {
 // ── BOTÃO "VOLTAR AO TOPO" ────────────────────────────────────────────
 // Criado pelo JS e injetado na página
 const btnVoltarAoTopo = document.createElement('button');
-btnVoltarAoTopo.innerHTML = '↑';
+btnVoltarAoTopo.textContent = '↑';
 btnVoltarAoTopo.className = 'btn-voltar-ao-topo';
 btnVoltarAoTopo.setAttribute('aria-label', 'Voltar ao topo');
 document.body.appendChild(btnVoltarAoTopo);

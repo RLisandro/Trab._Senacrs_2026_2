@@ -37,6 +37,7 @@ app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['SESSION_COOKIE_SECURE'] = os.environ.get('COOKIE_SECURE') == '1'
 app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(hours=8)
 app.config['SESSION_REFRESH_EACH_REQUEST'] = True
+app.config['MAX_CONTENT_LENGTH'] = 2 * 1024 * 1024
 
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
@@ -283,6 +284,19 @@ def aplicar_cabecalhos_seguranca(response):
     response.headers.setdefault('X-Content-Type-Options', 'nosniff')
     response.headers.setdefault('X-Frame-Options', 'SAMEORIGIN')
     response.headers.setdefault('Referrer-Policy', 'strict-origin-when-cross-origin')
+    response.headers.setdefault(
+        'Content-Security-Policy',
+        "default-src 'self'; "
+        "script-src 'self' https://cdn.jsdelivr.net https://vlibras.gov.br 'unsafe-inline'; "
+        "style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com 'unsafe-inline'; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data:; "
+        "connect-src 'self';"
+    )
+    response.headers.setdefault(
+        'Permissions-Policy',
+        'camera=(), microphone=(), geolocation=()'
+    )
     if request.path in {
         '/', '/index.html', '/index_alunos.html', '/index_professor.html',
         '/login.html', '/login_aluno.html', '/login_professor.html', '/registro.html',
@@ -362,7 +376,7 @@ def enviar_email_teste(assunto, corpo, email_resposta):
     senha = os.environ.get('MAILTRAP_PASSWORD', '')
     remetente = os.environ.get('MAILTRAP_FROM_EMAIL', '').strip()
     destinatario = os.environ.get('MAILTRAP_TO_EMAIL', '').strip()
-    nome_remetente = os.environ.get('MAILTRAP_FROM_NAME', 'Horizonte Educacional').strip()
+    nome_remetente = os.environ.get('MAILTRAP_FROM_NAME', 'Educação é Mais').strip()
 
     if not all((host, usuario, senha, remetente, destinatario)):
         raise EmailNaoConfigurado
@@ -513,15 +527,15 @@ def baixar_material_pdf(chave):
         topMargin=20 * mm,
         bottomMargin=20 * mm,
         title=material['titulo'],
-        author='Horizonte Educacional'
+        author='Educação é Mais'
     )
     aviso = (
         'Amostra demonstrativa. O material completo e o gabarito comentado não estão disponíveis nesta demonstração.'
         if material.get('apenas_amostra')
-        else 'Material demonstrativo do Horizonte Educacional.'
+        else 'Material demonstrativo do Educação é Mais.'
     )
     conteudo = [
-        Paragraph(f"Horizonte Educacional · {escape(material['disciplina'])}", estilos['Normal']),
+        Paragraph(f"Educação é Mais · {escape(material['disciplina'])}", estilos['Normal']),
         Spacer(1, 8 * mm),
         Paragraph(escape(material['titulo']), estilos['PortalTitulo']),
         Paragraph(escape(aviso), estilos['BodyText']),
@@ -548,7 +562,7 @@ def baixar_material_pdf(chave):
         buffer,
         mimetype='application/pdf',
         as_attachment=True,
-        download_name=f'{chave}-horizonte-educacional.pdf'
+        download_name=f'{chave}-educacao-mais.pdf'
     )
 
 
@@ -659,7 +673,7 @@ def enviar_proposta_email():
         f'Observações: {observacoes or "Não informado"}'
     ])
     return resposta_email_enviado(
-        'Solicitação de proposta — Horizonte Educacional',
+        'Solicitação de proposta — Educação é Mais',
         corpo,
         email
     )
@@ -680,7 +694,7 @@ def enviar_sugestao_email():
         return jsonify({'error': 'Informe um e-mail de contato válido.'}), 400
 
     corpo = '\n'.join([
-        'Sugestão enviada pelo Horizonte Educacional',
+        'Sugestão enviada pelo Educação é Mais',
         '',
         f'Nome: {nome}',
         f'E-mail para contato: {email}',
@@ -689,7 +703,7 @@ def enviar_sugestao_email():
         sugestao
     ])
     return resposta_email_enviado(
-        'Sugestão — Horizonte Educacional',
+        'Sugestão — Educação é Mais',
         corpo,
         email
     )
@@ -748,7 +762,7 @@ def enviar_solicitacao_contratacao_docente():
         'Esta solicitação é apenas uma demonstração. Não constitui contrato nem gera cobrança.'
     ])
     return resposta_email_enviado(
-        'Solicitação de aula — Horizonte Educacional',
+        'Solicitação de aula — Educação é Mais',
         corpo,
         current_user.email
     )
@@ -836,10 +850,9 @@ with app.app_context():
         db.session.execute(text("ALTER TABLE user ADD COLUMN gender VARCHAR(20) NOT NULL DEFAULT 'neutro'"))
         db.session.commit()
     if db.session.query(User.id).first() is None:
-        professor = User(name='Professor de Exemplo', email='prof@horizonteeducacional.edu.br', role='professor')
-        professor.set_password('Prof@1234')
-        db.session.add(professor)
-        db.session.commit()
+        # Nenhum usuário padrão é criado com senha fixa no código.
+        # Cadastre o primeiro usuário através da tela de registro (/registro.html).
+        pass
 
 
 if __name__ == '__main__':
