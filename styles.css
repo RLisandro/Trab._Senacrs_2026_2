@@ -1684,20 +1684,16 @@ footer {
     cursor: pointer;
 }
 
-/* SVG do olho (ícone de visibilidade) */
+/* Ícone do olho (visibilidade da senha via Bootstrap Icons) */
 .icone-visibilidade {
-    width: 1rem;
-    height: 1rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    font-size: 1rem;
+    line-height: 1;
 }
 
-/* Linha diagonal do olho (estado "oculto") — aparece via aria-pressed */
-.icone-visibilidade-risco { display: none; }
-.btn-alternar-visibilidade[aria-pressed="true"] .icone-visibilidade-risco { display: initial; }
+/* Alterna entre bi-eye e bi-eye-slash conforme aria-pressed */
+.icone-visibilidade-oculto { display: none; }
+.btn-alternar-visibilidade[aria-pressed="true"] .icone-visibilidade-aberto { display: none; }
+.btn-alternar-visibilidade[aria-pressed="true"] .icone-visibilidade-oculto { display: inline-block; }
 
 .btn-alternar-visibilidade:focus-visible {
     outline: 2px solid var(--cor-secundaria);
@@ -1732,10 +1728,21 @@ footer {
 /* Contorno de foco visível (teclado) */
 :focus-visible { outline: 3px solid var(--cor-secundaria); outline-offset: 3px; }
 
-/* Painel do avatar do VLibras acima do conteúdo */
+/* Painel do avatar do VLibras acima de todo o conteúdo, incluindo modais e dropdowns do Bootstrap */
+[vw] {
+    position: fixed;
+    z-index: 2147483647 !important;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+}
 [vw] .vw-plugin-wrapper,
 .vw-plugin-wrapper {
-    z-index: 10000 !important;
+    position: fixed;
+    z-index: 2147483647 !important;
+    pointer-events: auto;
 }
 
 
@@ -1875,7 +1882,7 @@ footer {
     .btn-sair { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
     .nome-usuario { font-size: 0.8rem; }
     /* Cartão de autenticação aproveita melhor a largura do celular */
-    .pagina-autenticacao { align-items: flex-start; padding: 1rem 0; }
+    .pagina-autenticacao { align-items: center; padding: 1rem 0; }
     .container-autenticacao { width: clamp(320px, 90vw, 420px); padding: 0.75rem; }
     .caixa-autenticacao { padding: 1.5rem; }
     .caixa-autenticacao .logo-autenticacao { max-width: 150px; margin-bottom: 1.25rem; }

@@ -289,9 +289,10 @@ def aplicar_cabecalhos_seguranca(response):
         "default-src 'self'; "
         "script-src 'self' https://cdn.jsdelivr.net https://vlibras.gov.br 'unsafe-inline'; "
         "style-src 'self' https://cdn.jsdelivr.net https://fonts.googleapis.com 'unsafe-inline'; "
-        "font-src 'self' https://fonts.gstatic.com; "
-        "img-src 'self' data:; "
-        "connect-src 'self';"
+        "font-src 'self' https://fonts.gstatic.com https://vlibras.gov.br; "
+        "img-src 'self' data: https://vlibras.gov.br https://cdn.jsdelivr.net; "
+        "connect-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; "
+        "frame-src 'self' https://vlibras.gov.br;"
     )
     response.headers.setdefault(
         'Permissions-Policy',
@@ -493,6 +494,14 @@ def enviar_retrato_professor(filename):
     if os.path.splitext(filename)[1].lower() not in {'.jpg', '.jpeg', '.png', '.webp'}:
         abort(404)
     return send_from_directory(TEACHER_IMAGE_DIR, filename)
+
+
+@app.route('/vendor/<path:filename>')
+def enviar_arquivo_vendor(filename):
+    """Entrega assets locais (como Bootstrap Icons) armazenados na pasta `vendor`."""
+    if os.path.splitext(filename)[1].lower() not in {'.css', '.woff', '.woff2'}:
+        abort(404)
+    return send_from_directory(os.path.join(BASE_DIR, 'vendor'), filename)
 
 
 @app.route('/materiais/<string:chave>.pdf')

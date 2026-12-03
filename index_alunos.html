@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
@@ -12,9 +12,9 @@
     <meta name="theme-color" content="#285b49">
     <title>Educação é Mais - Área do Aluno</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css"> 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body data-perfil="aluno">
@@ -104,7 +104,7 @@
                 <p>Leituras guiadas de História, Filosofia, Sociologia e Geografia Humana</p>
                 <div class="botoes-banner">
                     <a href="#categorias" class="btn botao-banner-principal">
-                        <i class="bi bi-rocket-takeoff"></i> Começar Agora
+                        <i class="bi bi-arrow-up-circle"></i> Começar Agora
                     </a>
                 </div>
                 <div class="estatisticas-banner">
@@ -311,14 +311,18 @@
 
                 <!-- Controles para navegar entre as eras históricas -->
                 <div class="controles-linha-tempo">
-                    <button class="btn" id="botaoEraAnterior">Anterior</button>
+                    <button class="btn" id="botaoEraAnterior" type="button">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i> Anterior
+                    </button>
                     <select id="seletorEra">
                         <option value="antiga">Idade Antiga</option>
                         <option value="media">Idade Média</option>
                         <option value="moderna">Idade Moderna</option>
                         <option value="contemporanea">Idade Contemporânea</option>
                     </select>
-                    <button class="btn" id="botaoProximaEra">Próximo</button>
+                    <button class="btn" id="botaoProximaEra" type="button">
+                        Próximo <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </button>
                 </div>
 
                 <!-- Lista de eventos da era selecionada (preenchida pelo JS) -->
